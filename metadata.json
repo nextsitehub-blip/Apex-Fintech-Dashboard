@@ -1,0 +1,6 @@
+{
+  "name": "Apex Fintech Dashboard",
+  "description": "An ultra-premium, interactive frontend-only enterprise fintech showcase platform for Apex Capital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
