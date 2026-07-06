@@ -236,7 +236,40 @@ export default function AnalyticsView() {
             <span className="font-mono text-[9px] text-[#B5B5B5]/40 uppercase tracking-widest font-semibold">VELOCITY INDEX</span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile-friendly Grid version of Heatmap (shown on small screens) */}
+          <div className="md:hidden space-y-4">
+            {heatmapData.map((row, idx) => (
+              <div key={idx} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 space-y-3">
+                <div className="flex justify-between items-center border-b border-white/5 pb-2">
+                  <span className="font-mono text-[10px] font-bold text-white">{row.hour}</span>
+                  <span className="font-mono text-[8px] text-[#B5B5B5]/40 uppercase">VELOCITY INDEX</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="text-center">
+                    <span className="block font-sans text-[8px] text-[#B5B5B5]/50 uppercase mb-1">APAC</span>
+                    <span className={`block w-full py-1.5 rounded-md text-[9px] font-bold uppercase text-center ${getHeatmapColor(row.APAC)}`}>
+                      {row.APAC.split(' ')[0]}
+                    </span>
+                  </div>
+                  <div className="text-center">
+                    <span className="block font-sans text-[8px] text-[#B5B5B5]/50 uppercase mb-1">EMEA</span>
+                    <span className={`block w-full py-1.5 rounded-md text-[9px] font-bold uppercase text-center ${getHeatmapColor(row.EMEA)}`}>
+                      {row.EMEA.split(' ')[0]}
+                    </span>
+                  </div>
+                  <div className="text-center">
+                    <span className="block font-sans text-[8px] text-[#B5B5B5]/50 uppercase mb-1">AMER</span>
+                    <span className={`block w-full py-1.5 rounded-md text-[9px] font-bold uppercase text-center ${getHeatmapColor(row.AMER)}`}>
+                      {row.AMER.split(' ')[0]}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table version of Heatmap (shown on md and up) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-white/5 text-[#B5B5B5]/40 font-mono text-[9px] uppercase tracking-wider pb-3">

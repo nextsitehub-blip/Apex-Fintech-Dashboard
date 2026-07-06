@@ -107,7 +107,7 @@ export default function AboutView() {
           </div>
 
           {/* Timeline Selector buttons */}
-          <div className="flex justify-center items-center gap-2 border-b border-white/5 pb-6">
+          <div className="flex flex-wrap justify-center items-center gap-2 border-b border-white/5 pb-6">
             {MILESTONES.map((milestone) => (
               <button
                 key={milestone.year}

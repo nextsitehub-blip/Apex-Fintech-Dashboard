@@ -462,7 +462,7 @@ export default function DashboardView() {
               </div>
 
               {/* Presets Grid */}
-              <div className="grid grid-cols-3 gap-2.5 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
                 <button
                   onClick={() => runAiPreset('stress_test')}
                   className="bg-white/[0.01] border border-white/5 hover:border-white/10 rounded-xl p-2.5 text-left transition-all cursor-pointer group"
@@ -605,8 +605,56 @@ export default function DashboardView() {
             />
           </div>
 
-          {/* Table */}
-          <div className="overflow-x-auto">
+          {/* Mobile Ledger Cards Layout */}
+          <div className="md:hidden space-y-4">
+            {filteredTransactions.length > 0 ? (
+              filteredTransactions.map(tx => (
+                <div key={tx.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 space-y-3">
+                  <div className="flex justify-between items-center border-b border-white/5 pb-2">
+                    <span className="font-mono text-[10px] font-bold text-[#B5B5B5]">{tx.id}</span>
+                    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[8px] font-semibold border ${
+                      tx.status === 'Completed' ? 'bg-[#00E676]/10 text-[#00E676] border-[#00E676]/20' :
+                      tx.status === 'Pending' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' :
+                      'bg-rose-500/10 text-rose-500 border-rose-500/20'
+                    }`}>
+                      <span className={`w-1 h-1 rounded-full ${
+                        tx.status === 'Completed' ? 'bg-[#00E676]' :
+                        tx.status === 'Pending' ? 'bg-amber-500' :
+                        'bg-rose-500'
+                      }`} />
+                      {tx.status}
+                    </span>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <span className="block text-[9px] text-[#B5B5B5]/50 font-mono uppercase">Recipient / Source</span>
+                      <span className="font-semibold text-white block mt-0.5">{tx.recipient}</span>
+                      <span className="font-mono text-[9px] text-[#B5B5B5]/40 block">{tx.sender}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="block text-[9px] text-[#B5B5B5]/50 font-mono uppercase">Settled Amount</span>
+                      <span className="font-mono font-bold text-[#00E676] block mt-0.5 text-sm">
+                        ${tx.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center pt-2 border-t border-white/5 font-mono text-[9px]">
+                    <span className="text-[#B5B5B5]/60">Corridor: <strong className="text-white font-normal">{tx.category}</strong></span>
+                    <span className="text-[#B5B5B5]/50">{tx.date}</span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="py-12 text-center font-mono text-[10px] text-[#B5B5B5]/40 uppercase tracking-widest border border-white/5 rounded-xl bg-white/[0.01]">
+                Zero matching ledger transactions found
+              </div>
+            )}
+          </div>
+
+          {/* Desktop Ledger Table Layout */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left font-sans text-xs">
               <thead>
                 <tr className="border-b border-white/5 text-[#B5B5B5]/40 font-mono text-[9px] uppercase tracking-wider pb-3">

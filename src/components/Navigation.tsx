@@ -115,9 +115,9 @@ export default function Navigation({ activePage, setActivePage }: NavigationProp
         <button
           id="mobile-nav-toggle"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg text-[#B5B5B5] hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+          className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl text-[#B5B5B5] hover:text-white hover:bg-white/5 border border-white/5 bg-white/[0.02] transition-all cursor-pointer"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
@@ -141,7 +141,7 @@ export default function Navigation({ activePage, setActivePage }: NavigationProp
                     transition={{ delay: idx * 0.03, duration: 0.2 }}
                     key={item.value}
                     onClick={() => handleNavClick(item.value)}
-                    className={`w-full text-left px-4 py-3 rounded-xl font-sans text-sm font-medium tracking-wide transition-all ${
+                    className={`w-full text-left px-4 py-3 min-h-[44px] flex items-center rounded-xl font-sans text-sm font-medium tracking-wide transition-all ${
                       isActive
                         ? 'bg-white/10 text-white'
                         : 'text-[#B5B5B5] hover:text-white hover:bg-white/5'
@@ -156,7 +156,7 @@ export default function Navigation({ activePage, setActivePage }: NavigationProp
             <motion.button
               whileTap={{ scale: 0.98 }}
               onClick={() => handleNavClick('contact')}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#00E676] text-[#09090B] font-sans text-sm font-semibold tracking-wide hover:opacity-95 transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] rounded-xl bg-[#00E676] text-[#09090B] font-sans text-sm font-semibold tracking-wide hover:opacity-95 transition-all cursor-pointer"
             >
               Request Demo
               <ArrowRight className="w-4 h-4" />

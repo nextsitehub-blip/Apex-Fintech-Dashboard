@@ -196,7 +196,45 @@ export default function PricingView() {
             <h2 className="font-sans font-bold text-2xl text-white tracking-tight mt-1">Detailed Feature Match</h2>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile-friendly Feature Comparison (shown on small screens) */}
+          <div className="md:hidden space-y-4 animate-fade-in">
+            {featureMatrix.map((feat, idx) => (
+              <div key={idx} className="bg-[#111113] border border-white/6 rounded-2xl p-4.5 space-y-3 shadow-lg">
+                <div className="border-b border-white/5 pb-2">
+                  <span className="font-sans font-bold text-xs text-white">{feat.name}</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-[10px]">
+                  <div>
+                    <span className="block font-mono text-[8px] text-[#B5B5B5]/40 uppercase font-semibold">Starter</span>
+                    <span className="font-mono text-white mt-1.5 block">
+                      {typeof feat.starter === 'boolean' ? (
+                        feat.starter ? <Check className="w-4 h-4 text-[#00E676]" /> : <Minus className="w-4 h-4 text-white/10" />
+                      ) : feat.starter}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[8px] text-[#B5B5B5]/40 uppercase font-semibold">Inst. Pro</span>
+                    <span className="font-mono text-[#00E676] font-bold mt-1.5 block">
+                      {typeof feat.pro === 'boolean' ? (
+                        feat.pro ? <Check className="w-4 h-4 text-[#00E676]" /> : <Minus className="w-4 h-4 text-white/10" />
+                      ) : feat.pro}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[8px] text-[#B5B5B5]/40 uppercase font-semibold">Sovereign</span>
+                    <span className="font-mono text-purple-400 font-bold mt-1.5 block">
+                      {typeof feat.enterprise === 'boolean' ? (
+                        feat.enterprise ? <Check className="w-4 h-4 text-purple-400" /> : <Minus className="w-4 h-4 text-white/10" />
+                      ) : feat.enterprise}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Feature Comparison (shown on md and up) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left font-sans text-xs">
               <thead>
                 <tr className="border-b border-white/5 text-[#B5B5B5]/40 font-mono text-[9px] uppercase tracking-wider pb-3">
